@@ -2,6 +2,8 @@
 
 Use this repository as a talking sample: OrangeHRM tests show a Page Object framework, and `tests/interview` shows the topics interviewers most often ask you to explain or code live.
 
+If you are still learning Playwright + TypeScript, finish [LEARN_PLAYWRIGHT_TS.md](./LEARN_PLAYWRIGHT_TS.md) first.
+
 ## How to study
 
 1. Read this file once end to end.

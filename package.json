@@ -5,6 +5,7 @@
   "description": "Playwright + TypeScript framework with OrangeHRM tests and interview prep labs",
   "scripts": {
     "test": "playwright test",
+    "test:learn": "playwright test --project=learn",
     "test:interview": "playwright test --project=interview-lab",
     "test:orangehrm": "playwright test --project=chromium",
     "test:headed": "playwright test --headed",

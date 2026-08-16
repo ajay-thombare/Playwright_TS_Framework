@@ -25,10 +25,18 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
-      testIgnore: /tests\/interview\//,
+      testIgnore: /tests\/(interview|learn)\//,
       use: {
         ...devices["Desktop Chrome"],
         baseURL: env.baseUrl,
+      },
+    },
+    {
+      name: "learn",
+      testMatch: /tests\/learn\/.*\.spec\.ts/,
+      use: {
+        ...devices["Desktop Chrome"],
+        baseURL: "http://127.0.0.1:4173",
       },
     },
     {

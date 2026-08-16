@@ -1,13 +1,15 @@
 # Playwright TS Framework
 
-Playwright + TypeScript framework used for **OrangeHRM UI tests** and **interview preparation**.
+Playwright + TypeScript framework for **learning**, **OrangeHRM UI tests**, and **interview prep**.
 
+- Start here: [docs/LEARN_PLAYWRIGHT_TS.md](docs/LEARN_PLAYWRIGHT_TS.md)
 - Page Object Model (`pages/`)
 - Custom fixtures (`fixtures/`)
 - Test data (`test-data/`)
+- Guided lessons (`tests/learn/`)
 - OrangeHRM specs (`tests/login.spec.ts`, `tests/homepage.spec.ts`)
 - Interview lab + topic specs (`interview-lab/`, `tests/interview/`)
-- Study guide: [docs/INTERVIEW.md](docs/INTERVIEW.md)
+- Interview Q&A: [docs/INTERVIEW.md](docs/INTERVIEW.md)
 
 ## Setup
 
@@ -19,18 +21,19 @@ npx playwright install
 ## Run tests
 
 ```bash
-npm test                 # OrangeHRM + interview lab
-npm run test:interview   # local lab only (no OrangeHRM)
-npm run test:orangehrm   # OrangeHRM demo site only
+npm run test:learn       # TypeScript lessons (local lab)
+npm run test:interview   # interview topic specs (local lab)
+npm run test:orangehrm   # OrangeHRM demo site
+npm test                 # all projects
 npm run test:headed
 npm run test:ui
 npm run report
 ```
 
-`playwright.config.ts` starts `interview-lab/server.mjs` on `http://127.0.0.1:4173` before the interview project runs.
+`playwright.config.ts` starts `interview-lab/server.mjs` on `http://127.0.0.1:4173` for the learn and interview projects.
 
 OrangeHRM tests use `https://opensource-demo.orangehrmlive.com` (override with `BASE_URL`).
 
-## Interview prep
+## Learn Playwright with TypeScript
 
-Read [docs/INTERVIEW.md](docs/INTERVIEW.md), then open the matching spec in `tests/interview/` and explain it out loud. That folder covers locators, auto-waiting, dialogs, frames, uploads, tabs, API testing, network mocks, `storageState`, data-driven tests, `test.step`, and soft assertions.
+Follow [docs/LEARN_PLAYWRIGHT_TS.md](docs/LEARN_PLAYWRIGHT_TS.md) in order (lessons 1–4 in `tests/learn/`), then the interview specs, then the OrangeHRM page objects. After that, use [docs/INTERVIEW.md](docs/INTERVIEW.md) for spoken Q&A.
