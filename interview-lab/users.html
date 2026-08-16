@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Users Lab</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <h1>Users</h1>
+      <ul data-testid="user-list"></ul>
+    </main>
+    <script>
+      fetch("/api/users")
+        .then((response) => response.json())
+        .then((users) => {
+          const list = document.querySelector("[data-testid='user-list']");
+          for (const user of users) {
+            const item = document.createElement("li");
+            item.textContent = user.name;
+            list.appendChild(item);
+          }
+        });
+    </script>
+  </body>
+</html>

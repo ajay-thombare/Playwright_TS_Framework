@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Upload Lab</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <h1>Resume upload</h1>
+      <label>
+        Resume
+        <input type="file" name="resume" />
+      </label>
+      <p data-testid="file-name">No file selected</p>
+    </main>
+    <script>
+      document.querySelector("input[name='resume']").addEventListener("change", (event) => {
+        const file = event.target.files[0];
+        document.querySelector("[data-testid='file-name']").textContent = file ? file.name : "No file selected";
+      });
+    </script>
+  </body>
+</html>

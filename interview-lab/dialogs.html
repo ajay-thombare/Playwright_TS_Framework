@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dialogs Lab</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <h1>Browser dialogs</h1>
+      <button id="alert">Show alert</button>
+      <button id="confirm">Show confirm</button>
+      <p data-testid="dialog-result">No dialog yet</p>
+    </main>
+    <script>
+      const result = document.querySelector("[data-testid='dialog-result']");
+      document.getElementById("alert").addEventListener("click", () => {
+        alert("Saved");
+        result.textContent = "Alert accepted";
+      });
+      document.getElementById("confirm").addEventListener("click", () => {
+        const ok = confirm("Delete this record?");
+        result.textContent = ok ? "Confirmed" : "Cancelled";
+      });
+    </script>
+  </body>
+</html>

@@ -1,5 +1,4 @@
 import { test, expect } from "@fixtures/testFixture";
-import { HomePage } from "@pages/HomePage";
 import loginData from "@data/loginData.json";
 
 test.describe("Homepage after login", () => {
@@ -13,20 +12,15 @@ test.describe("Homepage after login", () => {
     await expect(page).toHaveURL(/\/web\/index\.php\/dashboard/);
   });
 
-  test("dashboard header is visible after login", async ({ page }) => {
-    const homePage = new HomePage(page);
-
+  test("dashboard header is visible after login", async ({ homePage }) => {
     await expect(homePage.dashboardHeader).toBeVisible();
   });
 
-  test("homepage shows main navigation after login", async ({ page }) => {
-    const homePage = new HomePage(page);
-
+  test("homepage shows main navigation after login", async ({ homePage }) => {
     await expect(homePage.sidebarMenu).toBeVisible();
   });
 
-  test("sidebar menu shows all expected options", async ({ page }) => {
-    const homePage = new HomePage(page);
+  test("sidebar menu shows all expected options", async ({ homePage }) => {
     const expectedOptions = [
       "Admin",
       "PIM",
@@ -39,7 +33,7 @@ test.describe("Homepage after login", () => {
       "Directory",
       "Maintenance",
       "Claim",
-      "Buzz"
+      "Buzz",
     ];
 
     for (const option of expectedOptions) {
@@ -47,9 +41,9 @@ test.describe("Homepage after login", () => {
     }
   });
 
-  test("user menu trigger is available from the homepage", async ({ page }) => {
-    const homePage = new HomePage(page);
-
+  test("user menu trigger is available from the homepage", async ({
+    homePage,
+  }) => {
     await expect(homePage.userMenuButton).toBeVisible();
   });
 });

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Locators Lab</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <h1>Employee directory</h1>
+      <form>
+        <label>
+          Email
+          <input type="email" name="email" value="ada@example.com" />
+        </label>
+        <label>
+          Role
+          <select name="role">
+            <option>Admin</option>
+            <option selected>Engineer</option>
+          </select>
+        </label>
+        <button type="submit">Save employee</button>
+      </form>
+      <p data-testid="status">Ready</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Team</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ada Lovelace</td>
+            <td>Platform</td>
+            <td><button>Edit</button></td>
+          </tr>
+          <tr>
+            <td>Alan Turing</td>
+            <td>Security</td>
+            <td><button>Edit</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+  </body>
+</html>
