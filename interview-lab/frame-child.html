@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Frame child</title>
+  </head>
+  <body>
+    <label>
+      Frame note
+      <input name="note" />
+    </label>
+    <button>Save note</button>
+    <p data-testid="frame-status">Idle</p>
+    <script>
+      document.querySelector("button").addEventListener("click", () => {
+        document.querySelector("[data-testid='frame-status']").textContent = "Note saved";
+      });
+    </script>
+  </body>
+</html>

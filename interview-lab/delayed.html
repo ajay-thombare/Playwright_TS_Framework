@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Auto-waiting Lab</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <h1>Delayed content</h1>
+      <p>The success message is added after 800ms. Playwright assertions retry until then.</p>
+      <button id="load">Load data</button>
+      <div id="result"></div>
+    </main>
+    <script>
+      document.getElementById("load").addEventListener("click", () => {
+        setTimeout(() => {
+          const status = document.createElement("p");
+          status.dataset.testid = "loaded";
+          status.textContent = "Data loaded";
+          document.getElementById("result").appendChild(status);
+        }, 800);
+      });
+    </script>
+  </body>
+</html>

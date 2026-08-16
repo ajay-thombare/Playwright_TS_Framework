@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lab Login</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <h1>Login</h1>
+      <form id="login-form">
+        <label>
+          Username
+          <input name="username" />
+        </label>
+        <label>
+          Password
+          <input name="password" type="password" />
+        </label>
+        <button type="submit">Sign in</button>
+      </form>
+      <p data-testid="login-error" hidden>Invalid credentials</p>
+    </main>
+    <script>
+      document.getElementById("login-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const form = event.target;
+        const response = await fetch("/api/login", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            username: form.username.value,
+            password: form.password.value,
+          }),
+        });
+        if (response.ok) {
+          window.location.href = "/dashboard.html";
+          return;
+        }
+        document.querySelector("[data-testid='login-error']").hidden = false;
+      });
+    </script>
+  </body>
+</html>
